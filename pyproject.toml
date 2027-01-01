@@ -1,0 +1,40 @@
+[project]
+name = "pdf-reader"
+version = "1.0.1"
+description = "Reads PDFs out loud and highlights the words"
+license = "AGPL-3.0-only"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "pyside6-essentials>=6.12",
+    "pymupdf>=2.3",
+    "kokoro-onnx==0.7.0",
+    "misaki==0.9.4",
+    "spacy>=3.8",
+    "num2words",
+    "regex",
+    "en-core-web-sm",
+    "pedalboard>=0.9.26",
+    "sounddevice>=0.5.6",
+    "numpy>=2",
+    "winrt-runtime",
+    "winrt-windows-media-speechsynthesis",
+    "winrt-windows-media-core",
+    "winrt-windows-media",
+    "winrt-windows-foundation",
+    "winrt-windows-foundation-collections",
+    "winrt-windows-storage-streams",
+]
+
+[dependency-groups]
+dev = ["pytest", "pyinstaller"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
